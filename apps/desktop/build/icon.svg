@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="cd-accent" x1="88" y1="88" x2="424" y2="424" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="cd-slate-bar" x1="112" y1="112" x2="400" y2="176" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <radialGradient id="cd-glow" cx="50%" cy="46%" r="54%">
+      <stop offset="0%" stop-color="#1E3A5F" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#0B0C10" stop-opacity="0"/>
+    </radialGradient>
+    <clipPath id="cd-clapper-clip">
+      <rect x="116" y="120" width="280" height="46" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <!-- 深炭黑底板与微妙影棚氛围光 -->
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="#0B0C10"/>
+  <rect x="24" y="24" width="464" height="464" rx="108" fill="url(#cd-glow)"/>
+  <rect x="30" y="30" width="452" height="452" rx="102" stroke="#1E2430" stroke-width="4"/>
+
+  <!-- 四角导演取景框角标 -->
+  <g stroke="url(#cd-accent)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" opacity="0.88">
+    <path d="M84 128 V96 Q84 84 96 84 H128"/>
+    <path d="M384 84 H416 Q428 84 428 96 V128"/>
+    <path d="M84 384 V416 Q84 428 96 428 H128"/>
+    <path d="M384 428 H416 Q428 428 428 416 V384"/>
+  </g>
+
+  <!-- 场记板顶部斜切打板条 -->
+  <g clip-path="url(#cd-clapper-clip)">
+    <rect x="116" y="120" width="280" height="46" fill="#151922"/>
+    <polygon points="132,120 172,120 148,166 108,166" fill="url(#cd-slate-bar)"/>
+    <polygon points="208,120 248,120 224,166 184,166" fill="url(#cd-slate-bar)"/>
+    <polygon points="284,120 324,120 300,166 260,166" fill="url(#cd-slate-bar)"/>
+    <polygon points="360,120 400,120 376,166 336,166" fill="url(#cd-slate-bar)"/>
+  </g>
+  <rect x="116" y="120" width="280" height="46" rx="12" stroke="url(#cd-accent)" stroke-width="4"/>
+
+  <!-- 导演画面监视主框 -->
+  <rect x="116" y="182" width="280" height="148" rx="18" fill="#11151E" stroke="#283244" stroke-width="4"/>
+  <!-- 画面内三分构图微参考线 -->
+  <line x1="209" y1="186" x2="209" y2="326" stroke="#1E2736" stroke-width="2"/>
+  <line x1="303" y1="186" x2="303" y2="326" stroke="#1E2736" stroke-width="2"/>
+  <!-- 居中电影播放棱镜三角 -->
+  <path d="M234 222 L298 256 L234 290 Z" fill="url(#cd-accent)"/>
+
+  <!-- 底部 NLE 非线性剪辑多轨时间轴与精准帧刻痕 -->
+  <rect x="116" y="348" width="280" height="54" rx="12" fill="#11151E" stroke="#252E3F" stroke-width="3"/>
+  <!-- 轨道 1（视频主轨切片） -->
+  <rect x="130" y="360" width="76" height="12" rx="4" fill="#2563EB"/>
+  <rect x="212" y="360" width="108" height="12" rx="4" fill="url(#cd-accent)"/>
+  <rect x="326" y="360" width="56" height="12" rx="4" fill="#1D4ED8" opacity="0.75"/>
+  <!-- 轨道 2（配音/音效同步轨） -->
+  <rect x="148" y="379" width="116" height="10" rx="4" fill="#0891B2" opacity="0.82"/>
+  <rect x="270" y="379" width="96" height="10" rx="4" fill="#38BDF8" opacity="0.65"/>
+
+  <!-- 时间轴播放指针（Playhead） -->
+  <polygon points="244,339 260,339 252,350" fill="#38BDF8"/>
+  <line x1="252" y1="348" x2="252" y2="404" stroke="#38BDF8" stroke-width="4" stroke-linecap="round"/>
+</svg>

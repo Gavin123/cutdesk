@@ -1,0 +1,63 @@
+packages:
+  - 'packages/*'
+  - 'apps/*'
+
+catalog:
+  # 核心语言与契约
+  typescript: ~5.8.3
+  zod: ^4.6.7
+  ulid: ^3.0.2
+
+  # 服务端内核与数据层
+  hono: ^4.13.24
+  '@hono/node-server': ^2.1.11
+  drizzle-orm: ^0.45.4
+  drizzle-kit: ^0.31.11
+  better-sqlite3: ^13.2.0
+  '@types/better-sqlite3': ^9.6.0
+  sharp: ^0.35.6
+  pino: ^10.4.0
+  pino-pretty: ^13.2.0
+
+  # 单一 Pi 引擎与 MCP 生态
+  '@earendil-works/pi-agent-core': ^1.10.0
+  '@earendil-works/pi-ai': ^1.10.0
+  '@earendil-works/pi-coding-agent': ^1.10.0
+  '@modelcontextprotocol/sdk': ^1.32.2
+
+  # 前端工作台
+  vue: ^3.5.47
+  vue-router: ^4.6.5
+  pinia: ^4.1.0
+  vite: ^6.4.6
+  '@vitejs/plugin-vue': ^6.1.1
+  vue-tsc: ^3.4.1
+  tailwindcss: ^4.3.5
+  '@tailwindcss/vite': ^4.3.5
+  reka-ui: ^2.12.0
+  lucide-vue-next: ^0.577.0
+  '@tanstack/vue-virtual': ^3.13.59
+  '@vue-flow/core': ^1.48.2
+
+  # 桌面端宿主与双 ABI 打包工具链
+  electron: ^39.8.10
+  electron-builder: ^26.18.0
+  '@electron/rebuild': ^4.2.1
+
+  # 工程质量与测试工具链
+  vitest: ^4.1.12
+  tsx: ^4.23.15
+  '@types/node': ^22.20.7
+  eslint: ^10.16.0
+  '@eslint/js': ^10.0.1
+  typescript-eslint: ^8.75.0
+  eslint-plugin-vue: ^10.13.0
+  vue-eslint-parser: ^10.5.1
+  globals: ^17.15.0
+
+# pnpm 10 默认拦截构建脚本，显式放行原生编译与桌面运行时依赖
+onlyBuiltDependencies:
+  - better-sqlite3
+  - esbuild
+  - sharp
+  - electron

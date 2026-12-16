@@ -1,0 +1,51 @@
+appId: dev.cutdesk.studio
+productName: CutDesk
+copyright: Copyright © 2026 CutDesk Contributors
+directories:
+  app: .stage
+  buildResources: build
+  output: release
+asar: true
+# 强制解包原生模块动态库与 UtilityProcess 需 realpathSync 访问的静态/迁移/技能资产
+asarUnpack:
+  - "**/node_modules/better-sqlite3/**"
+  - "**/node_modules/sharp/**"
+  - "**/node_modules/@img/**"
+  - "web-dist/**"
+  - "optional-seed/**"
+  - "**/dist/db/migrations/**"
+  - "**/dist/colab/assets/**"
+  - "**/builtin/**"
+files:
+  - dist/**
+  - web-dist/**
+  - optional-seed/**
+  - node_modules/**
+  - package.json
+  # 排除 Pi 依赖死重与 quickjs-wasi 伪装 .so 后缀的 WASM（强制保留 pi-coding-agent/package.json）
+  - "!**/*.map"
+  - "!**/node_modules/@earendil-works/pi-coding-agent/dist/bundle/**"
+  - "!**/node_modules/@earendil-works/pi-coding-agent/docs/**"
+  - "!**/node_modules/@earendil-works/pi-coding-agent/examples/**"
+  - "!**/node_modules/@earendil-works/pi-coding-agent/CHANGELOG.md"
+  - "!**/node_modules/@earendil-works/pi-coding-agent/dist/modes/interactive/assets/**"
+  - "!**/node_modules/quickjs-wasi/extensions/**"
+  - "!**/node_modules/quickjs-wasi/quickjs.wasm"
+# 原生模块已在 .stage 目录经 @electron/rebuild 精准重建，禁止 electron-builder 二次重建破坏布局
+npmRebuild: false
+nodeGypRebuild: false
+mac:
+  icon: icon.png
+  category: public.app-category.video
+  target:
+    - target: dmg
+    - target: zip
+win:
+  icon: icon.png
+  target:
+    - target: nsis
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  deleteAppDataOnUninstall: false
+artifactName: CutDesk-${version}-${os}-${arch}.${ext}

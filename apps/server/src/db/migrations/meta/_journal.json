@@ -1,0 +1,41 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1796872707458,
+      "tag": "0000_glossy_stryfe",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1796876833735,
+      "tag": "0001_dapper_marauders",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1796891427567,
+      "tag": "0002_glossy_tattoo",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797131138939,
+      "tag": "0003_steep_vector",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797238358621,
+      "tag": "0004_pi_session_jsonl",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+import type { Hono } from 'hono';
+import { createColabRoutes } from './colab.js';
+import { createCommandsRoutes } from './commands.js';
+import { createDirectorRoutes } from './director.js';
+import { createEventsRoutes } from './events.js';
+import { createGrokAuthRoutes } from './grok-auth.js';
+import { createHealthRoutes } from './health.js';
+import { createJobsRoutes } from './jobs.js';
+import { createMarketplaceRoutes } from './marketplace.js';
+import { createMcpRoutes } from './mcp.js';
+import { createMediaRoutes } from './media.js';
+import { createOnboardingRoutes } from './onboarding.js';
+import { createProjectsRoutes } from './projects.js';
+import { createProvidersRoutes } from './providers.js';
+import { createSettingsRoutes } from './settings.js';
+import { createSkillsRoutes } from './skills.js';
+import { createStudioAssetRoutes } from './studio-assets.js';
+import { createStudioCanvasRoutes } from './studio-canvas.js';
+import { createStudioExportRoutes } from './studio-export.js';
+import { createStudioImageEditRoutes } from './studio-image-edit.js';
+import { createStudioScriptRoutes } from './studio-script.js';
+import { createStudioShotRoutes } from './studio-shots.js';
+import { createStylePresetsRoutes } from './style-presets.js';
+import { createSubscriptionRoutes } from './subscriptions.js';
+import { createSystemRoutes } from './system.js';
+import type { CutDeskAppDeps } from './types.js';
+import { createViralRoutes } from './viral.js';
+import { createWriterRoutes } from './writer.js';
+
+/** 统一挂载 CutDesk 全部 M0-M2 REST 与标准 MCP Streamable HTTP 路由 */
+export function mountAllApiRoutes(app: Hono, deps: CutDeskAppDeps): void {
+  const { mcpEndpoint, mcpClientsRouter } = createMcpRoutes(deps);
+
+  app.route('/api/v1/health', createHealthRoutes(deps));
+  app.route('/api/v1/events', createEventsRoutes(deps));
+  app.route('/api/v1/providers', createProvidersRoutes(deps));
+  app.route('/api/v1/projects', createProjectsRoutes(deps));
+  app.route('/api/v1/jobs', createJobsRoutes(deps));
+  app.route('/api/v1/commands', createCommandsRoutes(deps));
+  app.route('/api/v1/media', createMediaRoutes(deps));
+  app.route('/api/v1/settings', createSettingsRoutes(deps));
+  app.route('/api/v1/skills', createSkillsRoutes(deps));
+  app.route('/api/v1/style-presets', createStylePresetsRoutes(deps));
+  app.route('/api/v1/onboarding', createOnboardingRoutes(deps));
+  app.route('/api/v1/marketplace', createMarketplaceRoutes(deps));
+  app.route('/api/v1/studio', createStudioScriptRoutes(deps));
+  app.route('/api/v1/studio', createStudioAssetRoutes(deps));
+  app.route('/api/v1/studio', createStudioShotRoutes(deps));
+  app.route('/api/v1/studio', createStudioExportRoutes(deps));
+  app.route('/api/v1/studio', createStudioCanvasRoutes(deps));
+  app.route('/api/v1/studio', createStudioImageEditRoutes(deps));
+  app.route('/api/v1/director', createDirectorRoutes(deps));
+  app.route('/api/v1/mcp', mcpEndpoint);
+  app.route('/api/v1/mcp-clients', mcpClientsRouter);
+  app.route('/api/v1/writer', createWriterRoutes(deps));
+  app.route('/api/v1/viral', createViralRoutes(deps));
+  app.route('/api/v1/system', createSystemRoutes(deps));
+  app.route('/api/v1/colab', createColabRoutes(deps));
+  app.route('/api/v1/grok-auth', createGrokAuthRoutes(deps));
+  app.route('/api/v1/subscriptions', createSubscriptionRoutes(deps));
+}

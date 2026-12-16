@@ -1,0 +1,421 @@
+@import "tailwindcss";
+
+/* ============================================================
+   CutDesk Design System v2.5 — Obsidian Cinema & Editorial Light
+   大字号舒适阅读 · 电影光晕层次 · 极细发丝描边 · 单一电光靛紫主强调
+   ============================================================ */
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --cd-bg-base: #08090e;
+  --cd-bg-surface: #10121b;
+  --cd-bg-card: #141724;
+  --cd-bg-elevated: #1a1f30;
+  --cd-bg-hover: rgba(255, 255, 255, 0.065);
+  --cd-bg-active: rgba(255, 255, 255, 0.105);
+  --cd-bg-input: #0b0d15;
+  --cd-bg-media: #040509;
+  --cd-header-bg: rgba(14, 16, 24, 0.86);
+  --cd-overlay-bg: rgba(14, 17, 27, 0.96);
+  --cd-scrim: rgba(3, 4, 9, 0.72);
+  --cd-seg-track: rgba(255, 255, 255, 0.05);
+  --cd-seg-active: #23283d;
+
+  --cd-ambient-glow:
+    radial-gradient(ellipse 75% 38% at 50% -10%, rgba(99, 102, 241, 0.15), transparent 68%),
+    radial-gradient(ellipse 45% 28% at 88% 4%, rgba(139, 92, 246, 0.09), transparent 65%);
+
+  --cd-border: rgba(255, 255, 255, 0.095);
+  --cd-border-subtle: rgba(255, 255, 255, 0.055);
+  --cd-border-strong: rgba(255, 255, 255, 0.19);
+
+  --cd-text-primary: #f4f6fb;
+  --cd-text-secondary: #adb5ca;
+  --cd-text-muted: #7b849b;
+
+  --cd-accent: #6366f1;
+  --cd-accent-hover: #818cf8;
+  --cd-accent-text: #b4c0ff;
+  --cd-accent-muted: rgba(99, 102, 241, 0.17);
+  --cd-accent-border: rgba(129, 140, 248, 0.42);
+  --cd-accent-gradient: linear-gradient(180deg, #7476fa 0%, #5552e8 100%);
+  --cd-accent-glow: 0 6px 22px rgba(99, 102, 241, 0.36);
+
+  --cd-ok: #10b981;
+  --cd-ok-bg: rgba(16, 185, 129, 0.15);
+  --cd-warn: #f59e0b;
+  --cd-warn-bg: rgba(245, 158, 11, 0.15);
+  --cd-danger: #f87171;
+  --cd-danger-bg: rgba(239, 68, 68, 0.15);
+  --cd-spotlight: #f97316;
+
+  --cd-shadow-card: 0 4px 16px rgba(0, 0, 0, 0.34);
+  --cd-shadow-panel: 0 22px 56px rgba(0, 0, 0, 0.62);
+  --cd-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --cd-bg-base: #f5f6fa;
+  --cd-bg-surface: #ffffff;
+  --cd-bg-card: #ffffff;
+  --cd-bg-elevated: #f1f3f9;
+  --cd-bg-hover: rgba(15, 23, 42, 0.048);
+  --cd-bg-active: rgba(15, 23, 42, 0.085);
+  --cd-bg-input: #ffffff;
+  --cd-bg-media: #08090e;
+  --cd-header-bg: rgba(255, 255, 255, 0.9);
+  --cd-overlay-bg: rgba(255, 255, 255, 0.97);
+  --cd-scrim: rgba(9, 10, 15, 0.48);
+  --cd-seg-track: rgba(15, 23, 42, 0.055);
+  --cd-seg-active: #ffffff;
+
+  --cd-ambient-glow:
+    radial-gradient(ellipse 75% 36% at 50% -10%, rgba(79, 70, 229, 0.09), transparent 68%),
+    radial-gradient(ellipse 40% 24% at 86% 4%, rgba(14, 165, 233, 0.06), transparent 64%);
+
+  --cd-border: rgba(15, 23, 42, 0.1);
+  --cd-border-subtle: rgba(15, 23, 42, 0.06);
+  --cd-border-strong: rgba(15, 23, 42, 0.2);
+
+  --cd-text-primary: #0f172a;
+  --cd-text-secondary: #475569;
+  --cd-text-muted: #6e7b91;
+
+  --cd-accent: #4f46e5;
+  --cd-accent-hover: #4338ca;
+  --cd-accent-text: #4338ca;
+  --cd-accent-muted: rgba(79, 70, 229, 0.11);
+  --cd-accent-border: rgba(79, 70, 229, 0.34);
+  --cd-accent-gradient: linear-gradient(180deg, #5c54f5 0%, #453de0 100%);
+  --cd-accent-glow: 0 5px 18px rgba(79, 70, 229, 0.26);
+
+  --cd-ok: #059669;
+  --cd-ok-bg: rgba(16, 185, 129, 0.12);
+  --cd-warn: #d97706;
+  --cd-warn-bg: rgba(245, 158, 11, 0.13);
+  --cd-danger: #dc2626;
+  --cd-danger-bg: rgba(239, 68, 68, 0.11);
+  --cd-spotlight: #ea580c;
+
+  --cd-shadow-card: 0 2px 10px rgba(15, 23, 42, 0.06);
+  --cd-shadow-panel: 0 20px 50px rgba(15, 23, 42, 0.16);
+  --cd-inset-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+  background-color: var(--cd-bg-base);
+  color: var(--cd-text-primary);
+  font-family:
+    'Inter',
+    -apple-system,
+    BlinkMacSystemFont,
+    'PingFang SC',
+    'Hiragino Sans GB',
+    'Microsoft YaHei',
+    sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 舒适最小字号托底：避免暗色高分屏下 10px/11px 蚂蚁字疲劳阅读 */
+.text-\[10px\] {
+  font-size: 11.5px !important;
+  line-height: 1.4;
+}
+
+.text-\[10\.5px\] {
+  font-size: 12px !important;
+  line-height: 1.45;
+}
+
+.text-\[11px\] {
+  font-size: 12px !important;
+  line-height: 1.45;
+}
+
+.text-xs {
+  font-size: 13px !important;
+  line-height: 1.5;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ===== 氛围光晕舞台背景 ===== */
+.cd-stage-backdrop {
+  background-color: var(--cd-bg-base);
+  background-image: var(--cd-ambient-glow);
+  background-repeat: no-repeat;
+}
+
+/* ===== 统一表面与玻璃层 ===== */
+.cd-glass {
+  background: var(--cd-header-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+}
+
+.cd-card {
+  border-radius: 14px;
+  border: 1px solid var(--cd-border);
+  background-color: var(--cd-bg-card);
+  box-shadow: var(--cd-shadow-card), var(--cd-inset-highlight);
+}
+
+.cd-card-hero {
+  position: relative;
+  border-radius: 16px;
+  border: 1px solid var(--cd-accent-border);
+  background: linear-gradient(180deg, var(--cd-bg-elevated) 0%, var(--cd-bg-card) 100%);
+  box-shadow: var(--cd-shadow-card), inset 0 1px 0 rgba(165, 180, 252, 0.16);
+}
+
+.cd-card-hover {
+  transition:
+    border-color 180ms ease,
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 200ms ease;
+}
+
+.cd-card-hover:hover {
+  border-color: var(--cd-accent-border);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), var(--cd-inset-highlight);
+}
+
+/* ===== 统一按钮阶梯（30 / 36 / 42px，大字号清晰点击） ===== */
+.cd-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--cd-border-strong);
+  background: var(--cd-bg-elevated);
+  color: var(--cd-text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms cubic-bezier(0.22, 1, 0.36, 1);
+  white-space: nowrap;
+}
+
+.cd-btn:hover:not(:disabled) {
+  border-color: var(--cd-accent-border);
+  background: var(--cd-bg-hover);
+}
+
+.cd-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cd-btn-sm {
+  height: 30px;
+  padding: 0 11px;
+  border-radius: 8px;
+  font-size: 12.5px;
+}
+
+.cd-btn-lg {
+  height: 42px;
+  padding: 0 20px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cd-btn-primary {
+  border-color: rgba(165, 180, 252, 0.48);
+  background: var(--cd-accent-gradient);
+  color: #ffffff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), var(--cd-accent-glow);
+}
+
+.cd-btn-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-0.5px);
+  border-color: rgba(199, 210, 254, 0.7);
+  background: var(--cd-accent-gradient);
+}
+
+.cd-btn-ghost {
+  border-color: transparent;
+  background: transparent;
+  color: var(--cd-text-secondary);
+}
+
+.cd-btn-ghost:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--cd-bg-hover);
+  color: var(--cd-text-primary);
+}
+
+.cd-btn-danger {
+  border-color: rgba(239, 68, 68, 0.38);
+  background: var(--cd-danger-bg);
+  color: var(--cd-danger);
+}
+
+.cd-btn-danger:hover:not(:disabled) {
+  border-color: rgba(239, 68, 68, 0.65);
+  background: rgba(239, 68, 68, 0.24);
+}
+
+/* ===== 统一表单控件 ===== */
+.cd-input,
+.cd-select,
+.cd-textarea {
+  width: 100%;
+  border-radius: 10px;
+  border: 1px solid var(--cd-border-strong);
+  background-color: var(--cd-bg-input);
+  color: var(--cd-text-primary);
+  font-size: 13.5px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.cd-input,
+.cd-select {
+  height: 38px;
+  padding: 0 12px;
+}
+
+.cd-textarea {
+  padding: 10px 12px;
+  line-height: 1.6;
+}
+
+.cd-input:focus,
+.cd-select:focus,
+.cd-textarea:focus {
+  border-color: var(--cd-accent);
+  box-shadow: 0 0 0 3px var(--cd-accent-muted);
+}
+
+/* ===== 分段选择器（Segmented Control） ===== */
+.cd-seg {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 11px;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-seg-track);
+}
+
+.cd-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--cd-text-secondary);
+  transition: all 150ms ease;
+  cursor: pointer;
+}
+
+.cd-seg-btn:hover {
+  color: var(--cd-text-primary);
+}
+
+.cd-seg-btn-active {
+  background: var(--cd-seg-active);
+  color: var(--cd-text-primary);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.22), var(--cd-inset-highlight);
+}
+
+/* ===== 语义胶囊 ===== */
+.cd-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--cd-border);
+  background: var(--cd-bg-elevated);
+  color: var(--cd-text-secondary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.cd-pill-accent {
+  border-color: var(--cd-accent-border);
+  background: var(--cd-accent-muted);
+  color: var(--cd-accent-text);
+}
+
+.cd-pill-ok {
+  border-color: rgba(16, 185, 129, 0.36);
+  background: var(--cd-ok-bg);
+  color: var(--cd-ok);
+}
+
+.cd-pill-warn {
+  border-color: rgba(245, 158, 11, 0.38);
+  background: var(--cd-warn-bg);
+  color: var(--cd-warn);
+}
+
+.cd-pill-danger {
+  border-color: rgba(239, 68, 68, 0.38);
+  background: var(--cd-danger-bg);
+  color: var(--cd-danger);
+}
+
+/* 总导演跨页定位橙色脉冲光圈 */
+@keyframes cdSpotlightPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(249, 115, 22, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(249, 115, 22, 0);
+  }
+}
+
+.cd-spotlight-pulse {
+  animation: cdSpotlightPulse 1.4s ease-out 2;
+  border-color: var(--cd-spotlight) !important;
+}
+
+/* 极细 NLE 滚动条 */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.24);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.42);
+}

@@ -1,0 +1,82 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build & Release Outputs
+dist/
+build/
+release/
+out/
+.turbo/
+*.tsbuildinfo
+
+# Test & Coverage
+coverage/
+.vitest/
+apps/desktop/.stage/
+
+# Local Runtime Data, SQLite & Secrets
+data/
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.bak
+secret.key
+server.runtime.json
+colab-vault/
+private-seed.json
+optional-seed/
+service-account*.json
+client_secret*.json
+*.pem
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+apps/desktop/.local/
+private-seeds/
+*.private-seed.json
+
+# 本地桌面安装包可能带有私有预置配置
+*.dmg
+CutDesk-*.zip
+CutDesk-*.exe
+*.app/
+*.blockmap
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Explicitly track repository docs & CI/build YAML (overrides global *.md / *.yml ignore rules)
+!*.md
+!*.yml
+!*.yaml
+!docs/
+!docs/**/*.md
+!.github/
+!.github/workflows/
+!.github/workflows/*.yml
+!scripts/
+!scripts/*.mjs
+!apps/desktop/scripts/
+!apps/desktop/scripts/*.mjs
+!apps/desktop/build/
+!apps/desktop/build/icon.svg
+apps/desktop/build/icon.png
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json

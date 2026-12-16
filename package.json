@@ -1,0 +1,41 @@
+{
+  "name": "cutdesk-workspace",
+  "private": true,
+  "version": "0.1.0",
+  "description": "CutDesk（导演台）本地优先 AI 影视制片工作台 Monorepo",
+  "license": "Apache-2.0",
+  "type": "module",
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=22.19.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @cutdesk/server --filter @cutdesk/web dev",
+    "desktop:dev": "pnpm --filter @cutdesk/desktop dev",
+    "build": "pnpm -r --if-present build",
+    "lint": "eslint .",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "audit:cleanroom": "node scripts/cleanroom-audit.mjs",
+    "db:generate": "pnpm --filter @cutdesk/server db:generate",
+    "dist:intel": "pnpm build && pnpm --filter @cutdesk/desktop dist:mac:x64",
+    "dist:arm64": "pnpm build && pnpm --filter @cutdesk/desktop dist:mac:arm64",
+    "dist:win": "pnpm build && pnpm --filter @cutdesk/desktop dist:win",
+    "clean": "pnpm -r --if-present clean"
+  },
+  "devDependencies": {
+    "@eslint/js": "catalog:",
+    "@types/node": "catalog:",
+    "eslint": "catalog:",
+    "eslint-plugin-vue": "catalog:",
+    "globals": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "typescript-eslint": "catalog:",
+    "vite": "catalog:",
+    "vitest": "catalog:",
+    "vue-eslint-parser": "catalog:"
+  }
+}

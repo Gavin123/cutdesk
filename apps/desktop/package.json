@@ -1,0 +1,29 @@
+{
+  "name": "@cutdesk/desktop",
+  "version": "0.1.0",
+  "description": "CutDesk（导演台）Electron 双模桌面工作台",
+  "license": "Apache-2.0",
+  "author": "CutDesk Contributors",
+  "private": true,
+  "type": "module",
+  "main": "./dist/main/index.js",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && tsc -p tsconfig.preload.json && node -e \"import('node:fs').then(fs => { fs.renameSync('dist/preload/index.js', 'dist/preload/index.cjs'); })\"",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.preload.json --noEmit",
+    "dev": "pnpm run build && electron .",
+    "stage": "node scripts/stage-build.mjs",
+    "dist:mac": "node -e \"import('node:child_process').then(cp => { const arch = process.arch === 'arm64' ? 'arm64' : 'x64'; const r = cp.spawnSync(process.platform === 'win32' ? 'pnpm.cmd' : 'pnpm', ['run', 'dist:mac:' + arch], { stdio: 'inherit' }); process.exit(r.status ?? 1); })\"",
+    "dist:mac:arm64": "pnpm --filter @cutdesk/web build && pnpm run build && node scripts/stage-build.mjs --arch=arm64 && electron-builder --config electron-builder.yml --mac --arm64 --publish never",
+    "dist:mac:x64": "pnpm --filter @cutdesk/web build && pnpm run build && node scripts/stage-build.mjs --arch=x64 && electron-builder --config electron-builder.yml --mac --x64 --publish never",
+    "dist:win": "pnpm --filter @cutdesk/web build && pnpm run build && node scripts/stage-build.mjs --arch=x64 && electron-builder --config electron-builder.yml --win --x64 --publish never",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('.stage', { recursive: true, force: true }); fs.rmSync('release', { recursive: true, force: true }); })\""
+  },
+  "dependencies": {
+    "@cutdesk/server": "workspace:*"
+  },
+  "devDependencies": {
+    "@electron/rebuild": "catalog:",
+    "electron": "catalog:",
+    "electron-builder": "catalog:"
+  }
+}
