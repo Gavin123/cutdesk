@@ -11,10 +11,10 @@
 [![CI](https://img.shields.io/github/actions/workflow/status/Gavin123/cutdesk/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.19-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
 [![pnpm](https://img.shields.io/badge/pnpm-10-F69220?style=flat-square&logo=pnpm&logoColor=white)](pnpm-workspace.yaml)
-[![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](.github/workflows/release.yml)
+[![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](https://github.com/Gavin123/cutdesk/releases)
 [![MCP](https://img.shields.io/badge/MCP-Client%20%26%20Server-8B5CF6?style=flat-square)](docs/AGENT_ARCHITECTURE.md)
 
-**简体中文** · [English](README.en.md) · [系统架构](docs/ARCHITECTURE.md) · [总导演架构](docs/AGENT_ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
+**简体中文** · [English](README.en.md) · [桌面端下载](https://github.com/Gavin123/cutdesk/releases) · [系统架构](docs/ARCHITECTURE.md) · [总导演架构](docs/AGENT_ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
 
 </div>
 
@@ -125,16 +125,36 @@ pnpm dev
 
 ---
 
-## 四模态模型中枢与生态兼容
+## 四模态模型中枢、三方订阅与 Colab 弹性算力
 
-进入 **「设置中心 → AI 服务与模型」**，按需配置文本 / 图像 / 视频 / 语音四条独立模态通道；支持零费用本地演练与多厂商自由混搭：
+进入 **「设置中心 → AI 服务与模型」**，可按需为文本 / 图像 / 视频 / 语音绑定独立渠道；支持 **API Key 直连、现有三方订阅免额外买 Key、开源 Colab 云端 GPU 算力与零费用本地演练** 四种接入方式自由混搭：
 
-| 模态 | 本地零密钥演练（`mock-studio`） | 支持的真实模型与协议生态 |
+| 模态 | 本地零密钥演练（`mock-studio`） | 支持的真实模型、订阅与算力生态 |
 | :--- | :--- | :--- |
-| **文本（Text）** | `mock-director-text` | OpenAI / DeepSeek / GLM 等 OpenAI 兼容协议 · Anthropic · Gemini & Vertex AI · 本机 Ollama · 订阅直连 |
-| **图像（Image）** | `mock-still-image` | Gemini / Vertex 原生生图 · OpenAI 兼容生图与局部重绘 · Colab 开源 ComfyUI（Flux / Qwen / SDXL） |
-| **视频（Video）** | `mock-seedance-2.5` | 火山方舟 Ark（Seedance）· 阿里百炼 DashScope（通义万相）· NewAPI / OneAPI 聚合网关 · Vertex Veo · Colab ComfyUI |
+| **文本（Text）** | `mock-director-text` | OpenAI / DeepSeek / GLM 等 OpenAI 兼容网关 · Anthropic · Gemini & Vertex AI · **ChatGPT / SuperGrok / Claude 订阅直连** · 本机 Ollama |
+| **图像（Image）** | `mock-still-image` | Gemini / Vertex 原生生图 · **xAI SuperGrok 生图** · OpenAI 兼容生图与局部重绘 · **Google Colab ComfyUI**（FLUX.1-dev / FLUX Kontext / Qwen-Image） |
+| **视频（Video）** | `mock-seedance-2.5` | 火山方舟 Ark（Seedance）· 阿里百炼 DashScope（通义万相）· NewAPI / OneAPI 聚合网关 · Vertex Veo · **xAI SuperGrok 视频** · **Google Colab ComfyUI**（MiniMax-H3 / Wan 2.2） |
 | **语音（TTS）** | `mock-voice-tts` | Fish Audio · Gemini / Vertex TTS · OpenAI 兼容语音合成（支持按角色卡片独立绑定与音色试听） |
+
+### 🔑 三方订阅直连中心（复用已有会员额度）
+
+如果你已经拥有主流 AI 会员订阅，无需额外申请昂贵的按量计费 API，即可在 **「设置中心 → AI 服务与模型」** 直接登录授权（所有凭据经本机 `AES-256-GCM` 加密保存并支持自动续期，绝不经过第三方中转）：
+
+| 订阅渠道 | 覆盖模态 | 授权接入方式 | 说明 |
+| :--- | :--- | :--- | :--- |
+| **OpenAI（ChatGPT Plus / Pro 订阅）** | 文本 | 浏览器 OAuth · 设备码 · 一键导入 `~/.codex/auth.json` | 复用已有 ChatGPT / Codex 订阅额度直驱 AI 总导演、编剧与拆镜 |
+| **xAI SuperGrok 订阅** | 文本 · 图像 · 视频 | 设备码登录 · 一键导入 `~/.grok/auth.json` · JSON 导入 | 一次授权自动打通**文 / 图 / 视三模态**，支持 403 令牌自动续期 |
+| **Anthropic Claude（Pro / Max · 实验性）** | 文本 | 浏览器回调 · 复制授权码 · 导入本机凭据 | 复用原生 Messages 协议；受平台第三方订阅政策限制，生产建议优先官方 API Key |
+
+### ⚡ 开源 Google Colab 弹性 GPU 算力桥（零硬编码密钥）
+
+没有本地高端显卡？CutDesk 内置纯 TypeScript 编写的开源 **Colab 算力控制中心**，一键把云端 GPU 变成你的专属 ComfyUI 生图与视频渲染节点：
+
+- **安全 OAuth 与多账号池**：浏览器 **Google OAuth 2.0（Loopback + PKCE S256）** 授权或一键导入本机凭据，零硬编码密钥；支持多账号池优先级与额度耗尽自动切换（Auto-Failover）。
+- **多卡调度与 14 套内置工作流同热**：支持 **T4 / L4 / A100 / H100 / G4** 规格自动匹配、Official/Tunnel 双协议调度、安全排队熔断与合规保活；内置 **14 套 ComfyUI 工作流**（MiniMax-H3 主力/锁脸/口型数字人、Wan 2.2 I2V/T2V、FLUX.1-dev / Kontext、Qwen-Image）并支持自定义工作流扩展，热身后自动同步至顶栏模型中枢。
+- **Google Drive 一键标准目录 & 免网盘双模式**：
+  - 点击 **「初始化目录」** 即可幂等建齐 `CutDesk/ComfyUI` 全套标准目录（8 大 `models/` 权重子目录、`workflows/custom/`、`cache/`、`exports/` 及中文指引与直达网盘外链），全程走纯 Python Google Drive API v3 传输；
+  - 无网盘配置时自动回退 **HuggingFace 开源权重直拉**；开启可选 **「HF 权重自动回存 Drive」** 后，拉取的模型会自动分片回存至个人网盘实现下次开机秒级加载，产物回传本地后自动清理云端临时文件。
 
 > 💡 **双向 MCP 协同**：CutDesk 内置零子进程导演台实用 MCP 套件（联网搜索、网页抓取、百科考据、参考图提取），同时对外暴露标准 Streamable HTTP（`/api/v1/mcp`）与本地 Stdio 薄代理桥，可直接接入 **Claude Code / Cursor / OpenCode / Cline** 联动控台。
 

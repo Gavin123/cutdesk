@@ -11,10 +11,10 @@ From a single spark to final cut: 4D Character Consistency · Single-Source Infi
 [![CI](https://img.shields.io/github/actions/workflow/status/Gavin123/cutdesk/ci.yml?branch=main&style=flat-square&label=CI&logo=githubactions&logoColor=white)](.github/workflows/ci.yml)
 [![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A522.19-339933?style=flat-square&logo=nodedotjs&logoColor=white)](package.json)
 [![pnpm](https://img.shields.io/badge/pnpm-10-F69220?style=flat-square&logo=pnpm&logoColor=white)](pnpm-workspace.yaml)
-[![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](.github/workflows/release.yml)
+[![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](https://github.com/Gavin123/cutdesk/releases)
 [![MCP](https://img.shields.io/badge/MCP-Client%20%26%20Server-8B5CF6?style=flat-square)](docs/AGENT_ARCHITECTURE.md)
 
-[简体中文](README.md) · **English** · [Architecture](docs/ARCHITECTURE.md) · [Agent Design](docs/AGENT_ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[简体中文](README.md) · **English** · [Downloads](https://github.com/Gavin123/cutdesk/releases) · [Architecture](docs/ARCHITECTURE.md) · [Agent Design](docs/AGENT_ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
 
@@ -125,16 +125,36 @@ Open **[http://127.0.0.1:5173/](http://127.0.0.1:5173/)** in your browser.
 
 ---
 
-## Four-Modality Model Hub
+## Four-Modality Hub, Subscriptions & Open Colab GPU Bridge
 
-Open **「设置中心 → AI 服务与模型」** to bind independent providers for Text, Image, Video, and TTS—either using the built-in zero-cost simulator or mixing live vendors freely:
+Open **「设置中心 → AI 服务与模型」** to bind independent providers for Text, Image, Video, and TTS. Mix and match **pay-as-you-go APIs, existing consumer AI subscriptions, elastic Google Colab GPUs, and the zero-cost local simulator** freely:
 
-| Modality | Local Simulator (`mock-studio`) | Supported Live Providers & Protocols |
+| Modality | Local Simulator (`mock-studio`) | Supported Live Providers, Subscriptions & Compute |
 | :--- | :--- | :--- |
-| **Text** | `mock-director-text` | OpenAI-compatible (OpenAI / DeepSeek / GLM) · Anthropic · Gemini & Vertex AI · Local Ollama · Subscription bridges |
-| **Image** | `mock-still-image` | Gemini / Vertex native image · OpenAI-compatible image & inpainting · Colab open ComfyUI (Flux / Qwen / SDXL) |
-| **Video** | `mock-seedance-2.5` | Volcengine Ark (Seedance) · DashScope (Wan) · NewAPI / OneAPI relays · Vertex Veo · Colab ComfyUI |
+| **Text** | `mock-director-text` | OpenAI-compatible (OpenAI / DeepSeek / GLM) · Anthropic · Gemini & Vertex AI · **ChatGPT / SuperGrok / Claude subscriptions** · Local Ollama |
+| **Image** | `mock-still-image` | Gemini / Vertex native image · **xAI SuperGrok image** · OpenAI-compatible image & inpainting · **Google Colab ComfyUI** (FLUX.1-dev / FLUX Kontext / Qwen-Image) |
+| **Video** | `mock-seedance-2.5` | Volcengine Ark (Seedance) · DashScope (Wan) · NewAPI / OneAPI relays · Vertex Veo · **xAI SuperGrok video** · **Google Colab ComfyUI** (MiniMax-H3 / Wan 2.2) |
 | **Speech (TTS)** | `mock-voice-tts` | Fish Audio · Gemini / Vertex TTS · OpenAI-compatible TTS with per-character voice binding & audition |
+
+### 🔑 Third-Party Subscriptions Hub (Bring Your Existing Plan)
+
+Already paying for consumer AI plans? Connect them directly in **「设置中心 → AI 服务与模型」** without extra pay-per-token keys (credentials are encrypted locally with `AES-256-GCM`, support automatic token refresh, and never pass through third-party proxies):
+
+| Subscription | Modalities | Login / Import Methods | Highlights |
+| :--- | :--- | :--- | :--- |
+| **OpenAI (ChatGPT Plus / Pro)** | Text | Browser OAuth · Device Code · Import `~/.codex/auth.json` | Power the AI Director, script writer, and shot breakdown using your existing ChatGPT/Codex subscription |
+| **xAI SuperGrok** | Text · Image · Video | Device Code · Import `~/.grok/auth.json` · JSON Import | One authorization unlocks **Text + Image + Video** simultaneously with automatic 403 token refresh |
+| **Anthropic Claude (Pro / Max · Experimental)** | Text | Browser Callback · Auth Code · Local Credential Import | Native Messages protocol; subject to vendor third-party OAuth policies (official API keys recommended for production) |
+
+### ⚡ Open Google Colab Elastic GPU Bridge (Zero Hardcoded Keys)
+
+No high-VRAM local GPU? CutDesk ships a pure-TypeScript open-source **Colab Compute Bridge** that turns cloud GPUs into an on-demand ComfyUI image & video backend:
+
+- **Zero-Secret OAuth & Multi-Account Pool**: Browser **Google OAuth 2.0 (Loopback + PKCE S256)** or local credential import, with multi-account priority ordering and automatic quota failover.
+- **Multi-Tier GPU Dispatch & 14 Built-In ComfyUI Workflows**: Supports **T4 / L4 / A100 / H100 / G4** matching, Official/Tunnel dual-protocol orchestration, safe auto-acquire queueing, and compliant keep-alive; bundles **14 open ComfyUI workflows** (MiniMax-H3 I2V / Ref2V face-lock / Digital Human, Wan 2.2 I2V & T2V, FLUX.1-dev / Kontext, Qwen-Image) plus custom Drive workflows synced directly into the top model switcher.
+- **One-Click Google Drive Layout & Zero-Drive Direct Pull**:
+  - Click **「初始化目录」** to idempotently create the standardized `CutDesk/ComfyUI` tree (all 8 `models/` folders, `workflows/custom/`, `cache/`, `exports/`, manifest & README with direct Drive web links) over pure-Python Google Drive API v3;
+  - Works even without Google Drive via direct **HuggingFace model pulls**, and offers an opt-in **HF-to-Drive auto-cache** (chunked Resumable Upload) for fast subsequent boots while cleaning cloud temp outputs after local download.
 
 > 💡 **Bidirectional MCP**: CutDesk includes a zero-subprocess built-in MCP tool suite (web search, fetch, encyclopedia lookup, media reference extraction) and exposes `/api/v1/mcp` plus a stdio proxy bridge so **Claude Code, Cursor, OpenCode, or Cline** can drive the studio directly.
 
