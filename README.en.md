@@ -14,9 +14,12 @@ From a single spark to final cut: 4D Character Consistency · Single-Source Infi
 [![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](https://github.com/Gavin123/cutdesk/releases)
 [![MCP](https://img.shields.io/badge/MCP-Client%20%26%20Server-8B5CF6?style=flat-square)](docs/AGENT_ARCHITECTURE.md)
 
-[简体中文](README.md) · **English** · [Downloads](https://github.com/Gavin123/cutdesk/releases) · [Architecture](docs/ARCHITECTURE.md) · [Agent Design](docs/AGENT_ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+[简体中文](README.md) · **English** · [Downloads](https://github.com/Gavin123/cutdesk/releases) · [Issues](https://github.com/Gavin123/cutdesk/issues) · [Architecture](docs/ARCHITECTURE.md) · [Agent Design](docs/AGENT_ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
 
 </div>
+
+> [!NOTE]
+> **Early-Stage Project Notice**: CutDesk is currently in active early development and evolving rapidly. If you encounter bugs, model compatibility quirks, rough edges, or have feature ideas, **please open a [GitHub Issue](https://github.com/Gavin123/cutdesk/issues)**—every report helps! (Desktop users can export a redacted diagnostic bundle in *Settings → General* to attach to bug reports.)
 
 ---
 

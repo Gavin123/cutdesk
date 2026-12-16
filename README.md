@@ -14,9 +14,12 @@
 [![Electron](https://img.shields.io/badge/Desktop-macOS%20%7C%20Windows-06B6D4?style=flat-square&logo=electron&logoColor=white)](https://github.com/Gavin123/cutdesk/releases)
 [![MCP](https://img.shields.io/badge/MCP-Client%20%26%20Server-8B5CF6?style=flat-square)](docs/AGENT_ARCHITECTURE.md)
 
-**简体中文** · [English](README.en.md) · [桌面端下载](https://github.com/Gavin123/cutdesk/releases) · [系统架构](docs/ARCHITECTURE.md) · [总导演架构](docs/AGENT_ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
+**简体中文** · [English](README.en.md) · [桌面端下载](https://github.com/Gavin123/cutdesk/releases) · [问题反馈 Issues](https://github.com/Gavin123/cutdesk/issues) · [系统架构](docs/ARCHITECTURE.md) · [总导演架构](docs/AGENT_ARCHITECTURE.md) · [贡献指南](CONTRIBUTING.md) · [安全政策](SECURITY.md)
 
 </div>
+
+> [!NOTE]
+> **项目处于早期快速演进阶段（Early Stage）**：CutDesk 正持续高频迭代打磨，部分功能与三方模型适配仍在不断完善中。使用过程中若遇到任何 Bug、模型兼容问题、体验卡点或有好的功能创意，**非常欢迎直接提 [GitHub Issues](https://github.com/Gavin123/cutdesk/issues)**（桌面端可在「设置中心 → 通用设置」一键导出脱敏诊断包附在 Issue 中，方便我们极速定位修复）。
 
 ---
 
