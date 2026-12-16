@@ -396,12 +396,22 @@ describe('M2.3 / M2.4 / M2.5：单源无限画布 PromoteTakeToShot、Writer 四
         }
       }
 
+      if (!uploadedMediaId) {
+        const missingRes = await server.app.request('/api/v1/viral/analyze', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ projectId, sourceLabel: '无原片拒伪造切点', threshold: 0.25 }),
+        });
+        expect(missingRes.status).toBe(400);
+        return;
+      }
+
       const analyzeRes = await server.app.request('/api/v1/viral/analyze', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           projectId,
-          ...(uploadedMediaId ? { mediaFileId: uploadedMediaId } : {}),
+          mediaFileId: uploadedMediaId,
           sourceLabel: '三段色差切点测试样片',
           threshold: 0.25,
         }),

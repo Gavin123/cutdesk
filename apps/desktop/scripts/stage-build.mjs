@@ -60,6 +60,7 @@ function runPnpmDeploy() {
     cwd: WORKSPACE_ROOT,
     encoding: 'utf8',
     stdio: 'pipe',
+    shell: process.platform === 'win32',
   });
 
   if (firstAttempt.status === 0) {
@@ -87,6 +88,7 @@ function runPnpmDeploy() {
       cwd: WORKSPACE_ROOT,
       encoding: 'utf8',
       stdio: 'inherit',
+      shell: process.platform === 'win32',
     },
   );
   if (legacyAttempt.status !== 0) {
@@ -238,23 +240,18 @@ async function rebuildNativeModulesInStage(options) {
 
   let rebuiltCount = 0;
   for (const modName of targetModules) {
-    const modDirs = findStagedPackageDirs(modName);
-    for (const modDir of modDirs) {
-      if (!fs.existsSync(path.join(modDir, 'binding.gyp'))) {
+    for (const modDir of findStagedPackageDirs(modName)) {
+      if (!fs.existsSync(path.join(modDir, 'binding.gyp'))) continue;
+      // 删除宿主机编译 build 目录，避免误加载旧产物或 pnpm 硬链接回写
+      fs.rmSync(path.join(modDir, 'build'), { recursive: true, force: true });
+      const prebuildFile = path.join(modDir, 'prebuilds', `${options.platform}-${options.arch}.node`);
+      if (modName === 'better-sqlite3' && fs.existsSync(prebuildFile)) {
+        console.log(`[stage-build] 命中 better-sqlite3 N-API 预编译（${options.platform}-${options.arch}），免重建。`);
+        rebuiltCount += 1;
         continue;
       }
-      // 先删除 .stage 内原有 build 目录，彻底断绝 pnpm 硬链接回写全局存储或根工作区的风险
-      fs.rmSync(path.join(modDir, 'build'), { recursive: true, force: true });
-      console.log(
-        `[stage-build] 正在 .stage 内重建 Electron ${electronVersion} (${options.arch}): ${path.relative(STAGE_DIR, modDir)}`,
-      );
-      await rebuild({
-        buildPath: modDir,
-        projectRootPath: modDir,
-        electronVersion,
-        arch: options.arch,
-        force: true,
-      });
+      console.log(`[stage-build] 正在重建 Electron ${electronVersion} (${options.arch}): ${path.relative(STAGE_DIR, modDir)}`);
+      await rebuild({ buildPath: modDir, projectRootPath: modDir, electronVersion, arch: options.arch, force: true });
       rebuiltCount += 1;
     }
   }

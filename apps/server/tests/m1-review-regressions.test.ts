@@ -19,6 +19,7 @@ import { buildAssSubtitles, rebuildTimelineForSegments, type EpisodeTimelineMode
 import {
   generateSyntheticMp4Clip,
   normalizeShotClipWithCache,
+  probeFfmpegCapabilities,
   probeMediaDurationMs,
   probeVideoDimensions,
   runSpawnCommand,
@@ -64,10 +65,14 @@ describe('M1 交叉审核 P0/P1 核心回归套件', () => {
   it('P0-1 & P0-2：video_generate 真实带入剧目 9:16 画幅/四维参考图/首帧；场景生图不拼白底人物提示词且造型/视角卡带主定妆锚点', async () => {
     const capturedVideoReqs: CanonicalVideoRequest[] = [];
     const capturedImageReqs: ImageGenerateRequest[] = [];
-    const tmpMp4 = path.join(os.tmpdir(), `cutdesk-spy-vid-${Date.now()}.mp4`);
-    await generateSyntheticMp4Clip({ outputPath: tmpMp4, durationSec: 2, width: 360, height: 640 });
-    const spyMp4Base64 = fs.readFileSync(tmpMp4).toString('base64');
-    fs.unlinkSync(tmpMp4);
+    const hostFfmpeg = await probeFfmpegCapabilities();
+    let spyMp4Base64 = Buffer.from('\x00\x00\x00\x18ftypmp42\x00\x00\x00\x00mp42isom').toString('base64');
+    if (hostFfmpeg.available) {
+      const tmpMp4 = path.join(os.tmpdir(), `cutdesk-spy-vid-${Date.now()}.mp4`);
+      await generateSyntheticMp4Clip({ outputPath: tmpMp4, durationSec: 2, width: 360, height: 640 });
+      spyMp4Base64 = fs.readFileSync(tmpMp4).toString('base64');
+      fs.unlinkSync(tmpMp4);
+    }
 
     const spyPlugin: CutDeskProviderPlugin = {
       id: 'spy-studio',
@@ -383,6 +388,8 @@ describe('M1 交叉审核 P0/P1 核心回归套件', () => {
       })
     ).json()) as { data: { shot: { id: string } } };
 
+    if (!(await probeFfmpegCapabilities()).available) return;
+
     const clipPath = path.join(dataDir, 'src_vertical.mp4');
     await generateSyntheticMp4Clip({ outputPath: clipPath, durationSec: 3, width: 360, height: 640 });
     const vMedia = await server.mediaIngest.ingest({
@@ -680,15 +687,17 @@ describe('M1 交叉审核 P0/P1 核心回归套件', () => {
     expect(shotAfterUndo.videoEpoch).toBe(7);
 
     // 3) P1-6：AbortSignal 取消 FFmpeg 子进程 & 切片失败不残留空/残损缓存文件
-    const ac = new AbortController();
-    setTimeout(() => ac.abort(), 80);
-    await expect(
-      runSpawnCommand(
-        'ffmpeg',
-        ['-re', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=24:d=30', '-f', 'null', '-'],
-        { signal: ac.signal },
-      ),
-    ).rejects.toThrow('取消');
+    if ((await probeFfmpegCapabilities()).available) {
+      const ac = new AbortController();
+      setTimeout(() => ac.abort(), 80);
+      await expect(
+        runSpawnCommand(
+          'ffmpeg',
+          ['-re', '-f', 'lavfi', '-i', 'color=c=black:s=64x64:r=24:d=30', '-f', 'null', '-'],
+          { signal: ac.signal },
+        ),
+      ).rejects.toThrow('取消');
+    }
 
     const badCacheDir = path.join(dataDir, 'atomic-cache');
     await expect(

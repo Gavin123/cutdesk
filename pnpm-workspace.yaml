@@ -56,8 +56,11 @@ catalog:
   globals: ^17.15.0
 
 # pnpm 10 默认拦截构建脚本，显式放行原生编译与桌面运行时依赖
+# 注：better-sqlite3@13.2.0 已内置全平台 N-API v8 prebuilds/*.node 且声明 gypfile: false，
+# 放行编译反而在 Windows Server 2025 (VS 18) 触发 node-gyp rebuild 报错，故显式忽略。
 onlyBuiltDependencies:
-  - better-sqlite3
   - esbuild
   - sharp
   - electron
+ignoredBuiltDependencies:
+  - better-sqlite3

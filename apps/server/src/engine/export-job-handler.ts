@@ -117,14 +117,6 @@ export function registerExportJobHandler(deps: ExportJobHandlerDeps): void {
         );
       }
 
-      const caps = await probeFfmpegCapabilities();
-      if (!caps.available) {
-        throw new ProviderError(
-          'VALIDATION_ERROR',
-          '当前宿主机未检测到 ffmpeg，无法执行硬件加速成片合成，请先安装 FFmpeg 或配置 CUTDESK_FFMPEG_PATH。',
-        );
-      }
-
       const resolution = String(payload['resolution'] ?? '720p') === '1080p' ? '1080p' : '720p';
       const fps = Number(payload['fps'] ?? 24) === 30 ? 30 : 24;
       const normalizeLoudness = payload['normalizeLoudness'] !== false;
@@ -144,6 +136,14 @@ export function registerExportJobHandler(deps: ExportJobHandlerDeps): void {
       const bgmPath = bgmDucking
         ? resolveControlledBgmPath(db, mediaIngest, dataDir, timeline.projectId, bgmMediaId)
         : null;
+
+      const caps = await probeFfmpegCapabilities();
+      if (!caps.available) {
+        throw new ProviderError(
+          'VALIDATION_ERROR',
+          '当前宿主机未检测到 ffmpeg，无法执行硬件加速成片合成，请先安装 FFmpeg 或配置 CUTDESK_FFMPEG_PATH。',
+        );
+      }
 
       const readySegments = timeline.segments.filter(
         (seg) => Boolean(seg.videoAbsPath && seg.videoSha256 && fs.existsSync(seg.videoAbsPath)),

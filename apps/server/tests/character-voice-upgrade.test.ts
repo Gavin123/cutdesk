@@ -227,6 +227,8 @@ describe('角色配音三大核心能力升级（实网音色搜索 + 剧本上�
     expect(estimateNaturalSpeedForDuration({ text: '你好', targetDurationSec: 10, mode: 'fit' })).toBe(0.75);
     expect(estimateNaturalSpeedForDuration({ text: '你好', targetDurationSec: 10, baseSpeed: 1.15, mode: 'natural' })).toBe(1.15);
 
+    if (!(await probeFfmpegCapabilities()).available) return;
+
     const src2s = createSineWavBuffer(2.0);
 
     // 3a. 压缩：2.0s -> 1.2s（保音高 atempo 压缩，不截断尾部台词）
@@ -493,7 +495,8 @@ describe('角色配音三大核心能力升级（实网音色搜索 + 剧本上�
       const dbAssets = server.db.select().from(assets).where(eq(assets.projectId, projectId)).all();
       expect(dbAssets.every((a) => Boolean(a.voiceBindingJson))).toBe(true);
 
-      // F. POST /tts/preview 带 targetDurationSec 精准控时
+      // F. POST /tts/preview 带 targetDurationSec 精准控时（需宿主机 FFmpeg）
+      if (!(await probeFfmpegCapabilities()).available) return;
       const previewRes = await server.app.request('/api/v1/studio/tts/preview', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

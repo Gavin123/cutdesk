@@ -5,6 +5,7 @@ import { asc, eq } from 'drizzle-orm';
 import { afterEach, describe, expect, it } from 'vitest';
 import { createCutDeskServer } from '../src/app.js';
 import { episodes, shots, takes } from '../src/db/schema/index.js';
+import { probeFfmpegCapabilities } from '../src/media/ffmpeg-runner.js';
 
 const tempDirs: string[] = [];
 
@@ -106,7 +107,8 @@ describe('M1.4 虚拟滚动分镜表后端引擎：Pre-Flight 一致性雷达、
       expect(previewJson.data.compiledPrompt).toContain('@图片1');
       expect(previewJson.data.orderedImageSlots.length).toBeGreaterThanOrEqual(2);
 
-      // 3. 为第 1 镜连续生成 2 个视频 Take，验证不可变历史与下游第 2 镜自动标脏 stale_upstream
+      // 3. 若宿主机存在 FFmpeg，为第 1 镜连续生成 2 个演练视频 Take，验证不可变历史、下游标脏与尾帧抽帧解脏
+      if (!(await probeFfmpegCapabilities()).available) return;
       const gen1 = (await (
         await server.app.request('/api/v1/studio/shots/batch-generate', {
           method: 'POST',
