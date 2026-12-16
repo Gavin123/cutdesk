@@ -77,10 +77,11 @@ export function resolveFfmpegCandidatePaths(options: {
   const envFfprobe = env['CUTDESK_FFPROBE_PATH']?.trim();
 
   if (envFfmpeg) {
+    const pathImpl = platform === 'win32' ? path.win32 : path.posix;
     const inferredProbe =
       envFfprobe ||
       (envFfmpeg.includes('/') || envFfmpeg.includes('\\')
-        ? path.join(path.dirname(envFfmpeg), ffprobeBin)
+        ? pathImpl.join(pathImpl.dirname(envFfmpeg), ffprobeBin)
         : ffprobeBin);
     candidates.push({
       source: 'env',

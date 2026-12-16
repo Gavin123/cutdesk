@@ -61,6 +61,7 @@ export interface CutDeskDesktopBridgeApi {
   exportDiagnostics: () => Promise<PreloadExportDiagnosticsResult>;
   checkForUpdates: () => Promise<PreloadUpdateCheckResult>;
   openExternalUrl: (url: string) => Promise<boolean>;
+  openBinDir: () => Promise<string | null>;
 }
 
 const desktopBridgeApi: CutDeskDesktopBridgeApi = {
@@ -71,6 +72,7 @@ const desktopBridgeApi: CutDeskDesktopBridgeApi = {
   exportDiagnostics: () => ipcRenderer.invoke('cutdesk:export-diagnostics'),
   checkForUpdates: () => ipcRenderer.invoke('cutdesk:check-updates'),
   openExternalUrl: (url: string) => ipcRenderer.invoke('cutdesk:open-external', url),
+  openBinDir: () => ipcRenderer.invoke('cutdesk:open-bin-dir'),
 };
 
 contextBridge.exposeInMainWorld('cutdeskDesktop', desktopBridgeApi);

@@ -14,6 +14,11 @@ import { mediaFiles } from '../db/schema/foundation.js';
 import { resolveSafePath } from '../security/path-guard.js';
 import { encodeBoundedJpeg } from './vision-media-helper.js';
 
+// Windows 下 libvips 文件缓存会持有句柄导致媒体 GC 或临时目录删除报 EBUSY，关闭缓存保障跨平台一致
+if (process.platform === 'win32') {
+  sharp.cache(false);
+}
+
 const THUMB_MAX_PX = 320;
 const PREVIEW_MAX_PX = 960;
 

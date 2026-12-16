@@ -3,7 +3,7 @@ import {
   ArrowUpCircle, CheckCircle2, Cpu, Download, ExternalLink, FolderInput,
   HardDrive, Monitor, Moon, Palette, RefreshCw, ShieldCheck, Sun,
 } from 'lucide-vue-next';
-import { computed, onMounted, ref } from 'vue';
+import { computed, onMounted, ref, watch } from 'vue';
 import type {
   DesktopRuntimeInfo, DesktopUpdateCheckResult, DiagnosticsExportResult, StorageMigrationResult,
 } from '../../api/desktop-bridge.js';
@@ -18,10 +18,13 @@ type FfmpegSource = 'env' | 'data_dir' | 'path' | 'missing';
 
 interface RuntimeStatusPayload {
   version: string; platform: string; arch: string; nodeVersion: string;
-  dataDir: string; dbPath: string; sqliteJournalMode: string; activeJobCount: number;
+  dataDir: string; binDir?: string; dbPath: string; sqliteJournalMode: string; activeJobCount: number;
   ffmpeg: {
     available: boolean; ffmpegPath: string; ffprobePath: string; version: string | null;
     selectedVideoEncoder: string; availableLgplEncoders: string[]; source: FfmpegSource;
+  };
+  optionalTools?: {
+    ytDlp: { available: boolean; version: string | null };
   };
 }
 
@@ -42,6 +45,13 @@ const projectGraph = useProjectGraphStore();
 const desktopBridge = getDesktopBridge();
 const desktopRuntime = ref<DesktopRuntimeInfo | null>(getCachedDesktopRuntime());
 const runtimeStatus = ref<RuntimeStatusPayload | null>(null);
+watch(
+  () => system.runtimeEnv,
+  (next) => {
+    if (next) runtimeStatus.value = next;
+  },
+  { immediate: true },
+);
 const loadingStatus = ref(false);
 const pendingTargetDir = ref<string | null>(null);
 const migrating = ref(false);
@@ -70,9 +80,9 @@ function handleSwitchTheme(mode: ThemePreference): void {
 async function loadRuntimeStatus(showToast = false): Promise<void> {
   loadingStatus.value = true;
   try {
-    runtimeStatus.value = await apiRequest<RuntimeStatusPayload>(
-      showToast ? '/api/v1/system/runtime-status?refresh=1' : '/api/v1/system/runtime-status',
-    );
+    const res = await system.fetchRuntimeEnv(showToast);
+    if (!res) throw new Error('读取运行环境状态失败');
+    runtimeStatus.value = res;
     if (showToast) system.pushToast('已重新探测运行环境与 LGPL FFmpeg 状态', 'success', 2000);
   } catch (err) {
     system.pushToast(err instanceof Error ? err.message : '读取运行环境状态失败', 'error', 3200);
@@ -243,6 +253,16 @@ onMounted(() => void loadRuntimeStatus(false));
             <span v-if="runtimeStatus.ffmpeg.availableLgplEncoders.length === 0" class="text-[var(--cd-text-muted)]">无</span>
           </div>
           <div v-if="runtimeStatus.ffmpeg.version" class="truncate font-mono text-[10.5px] text-[var(--cd-text-muted)]">{{ runtimeStatus.ffmpeg.version }} · {{ runtimeStatus.ffmpeg.ffmpegPath }}</div>
+          <div v-if="runtimeStatus.optionalTools" class="flex items-center justify-between gap-2 border-t border-[var(--cd-border)]/60 pt-1.5">
+            <span class="text-[var(--cd-text-muted)]">可选 yt-dlp（网页视频链接拉片）</span>
+            <span :class="runtimeStatus.optionalTools.ytDlp.available ? 'font-medium text-[var(--cd-ok)]' : 'text-[var(--cd-text-muted)]'">
+              {{ runtimeStatus.optionalTools.ytDlp.available ? `已就绪${runtimeStatus.optionalTools.ytDlp.version ? ` (${runtimeStatus.optionalTools.ytDlp.version})` : ''}` : '未安装（可选）' }}
+            </span>
+          </div>
+          <div v-if="!runtimeStatus.ffmpeg.available" class="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[var(--cd-warn)]/40 bg-[var(--cd-warn-bg)] px-2.5 py-2 text-[11.5px]">
+            <span class="text-[var(--cd-warn)]">缺少 FFmpeg 将导致导出、抽帧与配音控时不可用</span>
+            <button type="button" class="cd-btn cd-btn-sm cd-btn-primary !h-6 !px-2 !text-[11px]" @click="system.openDepsGuideModal()">查看安装指引</button>
+          </div>
         </div>
       </div>
     </section>

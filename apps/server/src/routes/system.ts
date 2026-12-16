@@ -6,10 +6,30 @@ import { desc } from 'drizzle-orm';
 import { Hono } from 'hono';
 import { mcpServers } from '../db/schema/agent.js';
 import { providerConfigs } from '../db/schema/foundation.js';
-import { probeFfmpegCapabilities } from '../media/ffmpeg-runner.js';
+import { probeFfmpegCapabilities, runSpawnCommand } from '../media/ffmpeg-runner.js';
 import { decryptSecret, maskApiKey } from '../security/crypto.js';
 import { readRecentRedactedLogs } from '../security/logger.js';
 import type { CutDeskAppDeps } from './types.js';
+
+interface OptionalToolStatus {
+  available: boolean;
+  version: string | null;
+}
+
+let cachedYtDlpStatus: OptionalToolStatus | null = null;
+
+/** 探测可选依赖 yt-dlp 可用性（仅爆款拉片网页链接导入需要，结果内存缓存防重复拉起子进程） */
+async function probeOptionalYtDlp(forceRefresh: boolean): Promise<OptionalToolStatus> {
+  if (cachedYtDlpStatus && !forceRefresh) return cachedYtDlpStatus;
+  try {
+    const res = await runSpawnCommand('yt-dlp', ['--version'], { timeoutMs: 2500 });
+    const ver = res.stdout.trim().split(/\r?\n/)[0]?.trim() || null;
+    cachedYtDlpStatus = { available: true, version: ver };
+  } catch {
+    cachedYtDlpStatus = { available: false, version: null };
+  }
+  return cachedYtDlpStatus;
+}
 
 const requireFromHere = createRequire(import.meta.url);
 const APP_VERSION: string = (() => {
@@ -70,7 +90,10 @@ export function createSystemRoutes(deps: CutDeskAppDeps): Hono {
     const sqliteJournalMode = deps.sqlite.pragma('journal_mode', { simple: true }) as string;
     const activeJobCount = queryActiveJobCount(deps);
     const forceRefresh = c.req.query('refresh') === '1';
-    const ffmpeg = await probeFfmpegCapabilities(forceRefresh, deps.config.dataDir);
+    const [ffmpeg, ytDlp] = await Promise.all([
+      probeFfmpegCapabilities(forceRefresh, deps.config.dataDir),
+      probeOptionalYtDlp(forceRefresh),
+    ]);
 
     return c.json({
       ok: true,
@@ -80,10 +103,12 @@ export function createSystemRoutes(deps: CutDeskAppDeps): Hono {
         arch: process.arch,
         nodeVersion: process.version,
         dataDir: deps.config.dataDir,
+        binDir: path.join(deps.config.dataDir, 'bin'),
         dbPath: deps.config.dbPath,
         sqliteJournalMode,
         activeJobCount,
         ffmpeg,
+        optionalTools: { ytDlp },
       },
     });
   });

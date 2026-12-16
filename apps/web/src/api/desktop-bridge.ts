@@ -45,6 +45,7 @@ export interface CutDeskDesktopBridge {
   exportDiagnostics: () => Promise<DiagnosticsExportResult>;
   checkForUpdates: () => Promise<DesktopUpdateCheckResult>;
   openExternalUrl: (url: string) => Promise<boolean>;
+  openBinDir?: () => Promise<string | null>;
 }
 
 declare global {

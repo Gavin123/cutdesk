@@ -278,6 +278,15 @@ function registerDesktopIpcHandlers(): void {
     await shell.openExternal(rawUrl);
     return true;
   });
+
+  ipcMain.handle('cutdesk:open-bin-dir', async (): Promise<string | null> => {
+    const baseDir = runtimeBridge?.getSnapshot().dataDir ?? activeDataDir;
+    if (!baseDir) return null;
+    const binDir = path.join(baseDir, 'bin');
+    fs.mkdirSync(binDir, { recursive: true });
+    const errMsg = await shell.openPath(binDir);
+    return errMsg ? null : binDir;
+  });
 }
 
 /** 初始化内嵌服务宿主、主窗口与系统托盘 */

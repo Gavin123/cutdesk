@@ -24,6 +24,7 @@ import { useSystemStore, type ToastNotice } from '../../stores/system.store.js';
 import { useTelemetryStore } from '../../stores/telemetry.store.js';
 import { useTourStore } from '../../stores/tour.store.js';
 import CommandPalette from '../shared/CommandPalette.vue';
+import RuntimeDepsNotice from '../shared/RuntimeDepsNotice.vue';
 import ThemeToggle from '../shared/ThemeToggle.vue';
 import DirectorDockSlot from './DirectorDockSlot.vue';
 import DirectorTransitionHud from './DirectorTransitionHud.vue';
@@ -311,6 +312,8 @@ onUnmounted(() => {
         </div>
       </div>
     </header>
+
+    <RuntimeDepsNotice />
 
     <!-- 主内容区（电影级光晕底座） + 总导演分屏 -->
     <div class="cd-stage-backdrop relative flex min-h-0 flex-1 overflow-hidden">

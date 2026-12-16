@@ -16,6 +16,35 @@ export interface ServerHealthSnapshot {
   skillDiagnosticsCount?: number;
 }
 
+export type FfmpegSourceKind = 'env' | 'data_dir' | 'path' | 'missing';
+
+export interface RuntimeEnvSnapshot {
+  version: string;
+  platform: string;
+  arch: string;
+  nodeVersion: string;
+  dataDir: string;
+  binDir?: string;
+  dbPath: string;
+  sqliteJournalMode: string;
+  activeJobCount: number;
+  ffmpeg: {
+    available: boolean;
+    ffmpegPath: string;
+    ffprobePath: string;
+    version: string | null;
+    selectedVideoEncoder: string;
+    availableLgplEncoders: string[];
+    source: FfmpegSourceKind;
+  };
+  optionalTools?: {
+    ytDlp: {
+      available: boolean;
+      version: string | null;
+    };
+  };
+}
+
 export interface ToastNotice {
   id: number;
   kind: 'info' | 'success' | 'warn' | 'error';
@@ -60,6 +89,10 @@ export const useSystemStore = defineStore('system', () => {
   const commandPaletteOpen = ref(false);
   const jobDrawerOpen = ref(false);
   const colabModalOpen = ref(false);
+  const depsGuideModalOpen = ref(false);
+  const ffmpegBannerDismissed = ref(false);
+  const runtimeEnv = ref<RuntimeEnvSnapshot | null>(null);
+  const probingRuntimeEnv = ref(false);
   const directorOpen = ref(false);
   const directorMode = ref<'docked' | 'floating'>('docked');
   const directorWidth = ref(400);
@@ -117,6 +150,36 @@ export const useSystemStore = defineStore('system', () => {
     colabModalOpen.value = false;
   }
 
+  /** 拉取宿主机运行时与 FFmpeg / 可选工具可用状态（支持强制刷新重检） */
+  async function fetchRuntimeEnv(forceRefresh = false): Promise<RuntimeEnvSnapshot | null> {
+    probingRuntimeEnv.value = true;
+    try {
+      const url = forceRefresh ? '/api/v1/system/runtime-status?refresh=1' : '/api/v1/system/runtime-status';
+      const data = await apiRequest<RuntimeEnvSnapshot>(url);
+      runtimeEnv.value = data;
+      if (data.ffmpeg.available) {
+        ffmpegBannerDismissed.value = false;
+      }
+      return data;
+    } catch {
+      return null;
+    } finally {
+      probingRuntimeEnv.value = false;
+    }
+  }
+
+  function openDepsGuideModal(): void {
+    depsGuideModalOpen.value = true;
+  }
+
+  function closeDepsGuideModal(): void {
+    depsGuideModalOpen.value = false;
+  }
+
+  function dismissFfmpegBanner(): void {
+    ffmpegBannerDismissed.value = true;
+  }
+
   function dismissToast(id: number): void {
     const timer = toastTimers.get(id);
     if (timer !== undefined) {
@@ -153,6 +216,10 @@ export const useSystemStore = defineStore('system', () => {
     commandPaletteOpen,
     jobDrawerOpen,
     colabModalOpen,
+    depsGuideModalOpen,
+    ffmpegBannerDismissed,
+    runtimeEnv,
+    probingRuntimeEnv,
     directorOpen,
     directorMode,
     directorWidth,
@@ -160,6 +227,7 @@ export const useSystemStore = defineStore('system', () => {
     setThemeMode,
     cycleThemeMode,
     fetchHealth,
+    fetchRuntimeEnv,
     setSseState,
     recordSseActivity,
     toggleDirector,
@@ -167,6 +235,9 @@ export const useSystemStore = defineStore('system', () => {
     setDirectorWidth,
     openColabModal,
     closeColabModal,
+    openDepsGuideModal,
+    closeDepsGuideModal,
+    dismissFfmpegBanner,
     pushToast,
     dismissToast,
     clearAllToasts,

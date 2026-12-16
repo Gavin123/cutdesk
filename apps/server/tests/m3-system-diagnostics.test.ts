@@ -102,10 +102,12 @@ describe('M3 内嵌服务内核、运行态观测与脱敏诊断包', () => {
         arch: string;
         nodeVersion: string;
         dataDir: string;
+        binDir: string;
         dbPath: string;
         sqliteJournalMode: string;
         activeJobCount: number;
         ffmpeg: { available: boolean; source: string };
+        optionalTools: { ytDlp: { available: boolean; version: string | null } };
       };
     };
     expect(statusJson.ok).toBe(true);
@@ -114,10 +116,12 @@ describe('M3 内嵌服务内核、运行态观测与脱敏诊断包', () => {
     expect(statusJson.data.arch).toBe(process.arch);
     expect(statusJson.data.nodeVersion).toBe(process.version);
     expect(statusJson.data.dataDir).toBe(path.resolve(dataDir));
+    expect(statusJson.data.binDir).toBe(path.join(path.resolve(dataDir), 'bin'));
     expect(statusJson.data.dbPath).toBe(path.join(path.resolve(dataDir), 'cutdesk.db'));
     expect(statusJson.data.sqliteJournalMode.toLowerCase()).toBe('wal');
     expect(statusJson.data.activeJobCount).toBe(3);
     expect(['env', 'data_dir', 'path', 'missing']).toContain(statusJson.data.ffmpeg.source);
+    expect(typeof statusJson.data.optionalTools.ytDlp.available).toBe('boolean');
 
     // 执行 WAL checkpoint(TRUNCATE) 并幂等关停
     await handle.checkpointAndClose();

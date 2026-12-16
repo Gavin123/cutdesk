@@ -216,9 +216,19 @@ flowchart LR
 
 ---
 
-## 桌面端打包与开发运维
+## 桌面端下载、前置依赖与打包运维
 
-安装并执行 `pnpm build` 后，可运行 `pnpm desktop:dev` 启动 Electron 桌面开发环境，或在目标系统构建原生安装包：
+可直接前往 **[GitHub Releases](https://github.com/Gavin123/cutdesk/releases)** 下载 macOS / Windows 安装包，或在完成 `pnpm build` 后运行 `pnpm desktop:dev` 启动桌面开发环境。
+
+> [!IMPORTANT]
+> **下载桌面端后只需额外安装 1 个外部工具：`FFmpeg`（含 `ffprobe`）**
+> - 桌面端已内置数据库与图片引擎，但因 LGPL 合规未内嵌 FFmpeg；若未安装，应用启动后会在顶部自动弹窗/横幅引导安装（支持一键复制命令、免命令行放入 `bin/` 目录与装完免重启重检）：
+>   - **macOS**：`brew install ffmpeg`
+>   - **Windows**：`winget install Gyan.FFmpeg`（或 `choco install ffmpeg`）
+>   - **Linux**：`sudo apt update && sudo apt install -y ffmpeg`
+> - **可选依赖 `yt-dlp`**：仅「爆款拉片工坊」导入 B站 / YouTube / 抖音等网页链接时需要（本地拖拽或直链 MP4 无需安装）。
+
+如需自行在目标系统构建开源安装包：
 
 | 目标平台 | 本地构建命令 | 说明 |
 | :--- | :--- | :--- |

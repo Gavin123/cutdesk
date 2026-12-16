@@ -205,6 +205,13 @@ async function handleDownload(url: string, fallbackName: string): Promise<void> 
   }
 }
 
+watch(
+  () => system.runtimeEnv?.ffmpeg.available,
+  (next, prev) => {
+    if (next !== prev) void loadCapabilities();
+  },
+);
+
 onMounted(() => void loadCapabilities());
 </script>
 
@@ -217,9 +224,19 @@ onMounted(() => void loadCapabilities());
           <Film class="h-4 w-4 text-[var(--cd-accent-text)]" />
           <span class="text-[15px] font-semibold tracking-tight text-[var(--cd-text-primary)]">成片镜头序列与后期配置</span>
         </div>
-        <span v-if="capabilities" class="cd-pill font-mono" :class="capabilities.ffmpeg.available ? 'cd-pill-ok' : 'cd-pill-danger'">
+        <button
+          v-if="capabilities && !capabilities.ffmpeg.available"
+          type="button"
+          class="cd-pill cd-pill-danger cursor-pointer font-mono transition hover:brightness-110"
+          title="点击查看 FFmpeg 安装指引并重新检测"
+          @click="system.openDepsGuideModal()"
+        >
           <Cpu class="h-3.5 w-3.5" />
-          <span>{{ capabilities.ffmpeg.available ? capabilities.ffmpeg.selectedVideoEncoder : '未检测到 FFmpeg' }}</span>
+          <span>未检测到 FFmpeg · 点此查看安装指引</span>
+        </button>
+        <span v-else-if="capabilities" class="cd-pill cd-pill-ok font-mono">
+          <Cpu class="h-3.5 w-3.5" />
+          <span>{{ capabilities.ffmpeg.selectedVideoEncoder }}</span>
         </span>
       </div>
 

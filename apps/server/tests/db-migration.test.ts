@@ -95,7 +95,7 @@ describe('SQLite WAL 高性能连接与自动备份迁移', () => {
       expect(result.appliedPending).toBe(true);
       expect(result.backupFilePath).toBeTruthy();
       expect(fs.existsSync(result.backupFilePath!)).toBe(true);
-      expect(result.backupFilePath!).toMatch(/backups\/cutdesk\..+\.db\.bak$/);
+      expect(result.backupFilePath!).toMatch(/backups[\\/]cutdesk\..+\.db\.bak$/);
 
       // 缺失 _journal.json 时必须 Fail-Fast 抛错，绝不静默跳过建表
       expect(() =>

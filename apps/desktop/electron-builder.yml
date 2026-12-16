@@ -37,6 +37,8 @@ nodeGypRebuild: false
 mac:
   icon: icon.png
   category: public.app-category.video
+  # 开源公有构建默认关闭签名（防止 CI 空字符串 CSC_LINK="" 被 electron-builder 误解析为当前目录）
+  identity: null
   target:
     - target: dmg
     - target: zip

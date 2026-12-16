@@ -216,9 +216,19 @@ flowchart LR
 
 ---
 
-## Desktop Packaging & Self-Hosting
+## Desktop Downloads, Prerequisites & Packaging
 
-After `pnpm build`, run `pnpm desktop:dev` for Electron development, or build clean open-source installers on the target OS:
+Download prebuilt macOS / Windows installers from **[GitHub Releases](https://github.com/Gavin123/cutdesk/releases)**, or run `pnpm desktop:dev` after `pnpm build` for Electron development.
+
+> [!IMPORTANT]
+> **Only 1 external binary is required after downloading: `FFmpeg` (with `ffprobe`)**
+> - CutDesk bundles SQLite, Sharp, and its server runtime inside the desktop app, but does not ship FFmpeg binaries for LGPL compliance. If FFmpeg is missing, the app automatically displays a top banner and OS-specific install guide (one-click copy commands, zero-CLI `bin/` folder drop-in, and hot re-detection without restarting):
+>   - **macOS**: `brew install ffmpeg`
+>   - **Windows**: `winget install Gyan.FFmpeg` (or `choco install ffmpeg`)
+>   - **Linux**: `sudo apt update && sudo apt install -y ffmpeg`
+> - **Optional `yt-dlp`**: only needed for importing webpage URLs (YouTube / Bilibili / etc.) in Viral Workshop; local drag-and-drop and direct MP4 URLs work without it.
+
+To build clean open-source installers locally on the target OS:
 
 | Platform | Command | Notes |
 | :--- | :--- | :--- |
